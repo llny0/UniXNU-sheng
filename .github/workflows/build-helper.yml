@@ -10,8 +10,10 @@ jobs:
           path: UniXNU
       - name: Install cross compiler
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
-      - name: Build
+      - name: Patch and build
         run: |
+          sed -i 's/memcmp(s, t, 3072)/memcmp(s, t, 124)/' UniXNU/scripts/dual_sys/f2fs-shrink.c
+          grep -n 'memcmp(s, t, 124)' UniXNU/scripts/dual_sys/f2fs-shrink.c
           aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -Werror \
             UniXNU/scripts/dual_sys/f2fs-shrink.c -o f2fs-shrink
           file f2fs-shrink
