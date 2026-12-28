@@ -1,0 +1,21 @@
+name: build-f2fs-shrink
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          path: UniXNU
+      - name: Install cross compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+      - name: Build
+        run: |
+          aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -Werror \
+            UniXNU/scripts/dual_sys/f2fs-shrink.c -o f2fs-shrink
+          file f2fs-shrink
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f2fs-shrink-aarch64
+          path: f2fs-shrink
